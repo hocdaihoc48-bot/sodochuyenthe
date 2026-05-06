@@ -48,7 +48,7 @@
             background-color: #fafafa;
             border: 2px dashed #ce93d8;
             border-radius: 15px;
-            padding: 40px 20px;
+            padding: 50px 20px;
             margin-bottom: 40px;
         }
 
@@ -77,7 +77,7 @@
             position: relative;
             width: 220px;
             height: 120px;
-            margin: 0 10px;
+            margin: 0 15px;
         }
 
         /* Mũi tên Đun nóng (Chiều đi ->) */
@@ -160,7 +160,6 @@
         }
         .word-card:active { cursor: grabbing; box-shadow: none; transform: translateY(4px); }
         
-        /* Container bọc ngoài thẻ chữ để fix kích thước khi thả vào ô */
         .drag-item {
             width: 110px;
             height: 36px;
@@ -202,13 +201,13 @@
     <!-- KHU VỰC SƠ ĐỒ -->
     <div class="diagram-wrapper">
         
-        <!-- Cục Rắn -->
+        <!-- Cục Nước Đá -->
         <div class="state-box solid">
             <div class="emoji">🧊</div>
             <div>Nước đá</div>
         </div>
 
-        <!-- Mũi tên Rắn <--> Lỏng -->
+        <!-- Khu vực mũi tên 1 -->
         <div class="arrows-area">
             <div class="arrow-right"></div>
             <div class="dropzone top" id="zone1" data-answer="nong-chay" ondragover="allowDrop(event)" ondrop="drop(event)"></div>
@@ -217,13 +216,13 @@
             <div class="dropzone bottom" id="zone2" data-answer="dong-dac" ondragover="allowDrop(event)" ondrop="drop(event)"></div>
         </div>
 
-        <!-- Cục Lỏng -->
+        <!-- Cục Nước -->
         <div class="state-box liquid">
             <div class="emoji">💧</div>
             <div>Nước</div>
         </div>
 
-        <!-- Mũi tên Lỏng <--> Khí -->
+        <!-- Khu vực mũi tên 2 -->
         <div class="arrows-area">
             <div class="arrow-right"></div>
             <div class="dropzone top" id="zone3" data-answer="bay-hoi" ondragover="allowDrop(event)" ondrop="drop(event)"></div>
@@ -232,7 +231,7 @@
             <div class="dropzone bottom" id="zone4" data-answer="ngung-tu" ondragover="allowDrop(event)" ondrop="drop(event)"></div>
         </div>
 
-        <!-- Cục Khí -->
+        <!-- Cục Hơi Nước -->
         <div class="state-box gas">
             <div class="emoji">☁️</div>
             <div>Hơi nước</div>
@@ -253,8 +252,7 @@
 </div>
 
 <script>
-    // --- CÁC HÀM XỬ LÝ KÉO THẢ (DRAG & DROP API) ---
-
+    // Xử lý kéo thả
     function drag(ev) {
         ev.dataTransfer.setData("text", ev.target.id);
         ev.target.style.opacity = "0.5"; 
@@ -307,7 +305,7 @@
         document.getElementById("resultMsg").innerText = "";
     }
 
-    // --- HÀM KIỂM TRA ĐÁP ÁN ---
+    // Kiểm tra đáp án
     function checkAnswers() {
         const zones = document.querySelectorAll('.dropzone');
         let correctCount = 0;
