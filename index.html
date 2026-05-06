@@ -220,7 +220,7 @@
         <!-- Cục Lỏng -->
         <div class="state-box liquid">
             <div class="emoji">💧</div>
-            <div>Nước lỏng</div>
+            <div>Nước</div>
         </div>
 
         <!-- Mũi tên Lỏng <--> Khí -->
@@ -255,47 +255,38 @@
 <script>
     // --- CÁC HÀM XỬ LÝ KÉO THẢ (DRAG & DROP API) ---
 
-    // Lưu thẻ đang được kéo
     function drag(ev) {
         ev.dataTransfer.setData("text", ev.target.id);
-        ev.target.style.opacity = "0.5"; // Hiệu ứng mờ khi đang cầm
+        ev.target.style.opacity = "0.5"; 
     }
 
-    // Kết thúc kéo thì trả lại độ rõ nét
     document.addEventListener("dragend", function(ev) {
         ev.target.style.opacity = "1";
     });
 
-    // Cho phép thả vào vùng này
     function allowDrop(ev) {
         ev.preventDefault();
-        // Highlight ô trống khi lướt qua
         if(ev.target.classList.contains('dropzone')) {
             ev.target.classList.add('hover-active');
         }
     }
 
-    // Tắt highlight khi chuột rời khỏi ô
     document.addEventListener("dragleave", function(ev) {
         if(ev.target.classList.contains('dropzone')) {
             ev.target.classList.remove('hover-active');
         }
     });
 
-    // Xử lý khi nhả chuột (Drop)
     function drop(ev) {
         ev.preventDefault();
         let data = ev.dataTransfer.getData("text");
         let draggedElement = document.getElementById(data);
 
-        // Xóa highlight
         if(ev.target.classList.contains('dropzone')) {
             ev.target.classList.remove('hover-active');
         }
 
-        // Logic thả vào các ô trống (chỉ cho phép 1 thẻ nằm trong 1 ô)
         if (ev.target.classList.contains("dropzone")) {
-            // Nếu ô đã có thẻ khác, đẩy thẻ cũ về lại Ngân hàng từ khóa
             if (ev.target.children.length > 0) {
                 let existingCard = ev.target.children[0];
                 let emptySlot = Array.from(document.querySelectorAll('.drag-item')).find(item => item.children.length === 0);
@@ -303,13 +294,11 @@
             }
             ev.target.appendChild(draggedElement);
         } 
-        // Logic thả về lại Ngân hàng từ khóa
         else if (ev.target.id === "wordBank" || ev.target.classList.contains("drag-item")) {
             let emptySlot = Array.from(document.querySelectorAll('.drag-item')).find(item => item.children.length === 0);
             if(emptySlot) emptySlot.appendChild(draggedElement);
         }
 
-        // Reset màu báo lỗi của ô (nếu trước đó làm sai)
         let zones = document.querySelectorAll('.dropzone');
         zones.forEach(z => {
             z.style.borderColor = '#9e9e9e';
@@ -325,23 +314,21 @@
         let isFull = true;
 
         zones.forEach(zone => {
-            // Kiểm tra xem ô có rỗng không
             if (zone.children.length === 0) {
                 isFull = false;
                 return;
             }
 
-            // Lấy ID của thẻ đang nằm trong ô
             let studentAnswer = zone.children[0].id;
             let correctAnswer = zone.getAttribute('data-answer');
 
             if (studentAnswer === correctAnswer) {
                 zone.style.borderColor = '#4caf50';
-                zone.style.backgroundColor = '#e8f5e9'; // Xanh lá báo đúng
+                zone.style.backgroundColor = '#e8f5e9'; 
                 correctCount++;
             } else {
                 zone.style.borderColor = '#f44336';
-                zone.style.backgroundColor = '#ffebee'; // Đỏ báo sai
+                zone.style.backgroundColor = '#ffebee'; 
             }
         });
 
